@@ -1,0 +1,12 @@
+/* admin-header.css — preview card enhancement */
+
+.preview-card {
+  background: linear-gradient(135deg, #1a1d27 0%, #222636 100%);
+  border: 1px solid rgba(108, 99, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}

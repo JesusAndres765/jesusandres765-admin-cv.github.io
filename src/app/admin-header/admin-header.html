@@ -1,1 +1,27 @@
-<p>admin-header works!</p>
+<div class="container color-dark">
+    <div class="col">
+        <p>Información de Perfil (Header)</p>
+    </div>
+</div>
+
+<div class="container color-ligth">
+    <div class="col">
+        <form>
+            <input type="text" class="txt" name="name" placeholder="Nombre completo" [(ngModel)]="myHeader.name"><br>
+            <input type="text" class="txt" name="email" placeholder="Correo electrónico" [(ngModel)]="myHeader.email"><br>
+            <input type="text" class="txt" name="phoneNumber" placeholder="Teléfono" [(ngModel)]="myHeader.phoneNumber"><br>
+            <input type="text" class="txt" name="location" placeholder="Ubicación" [(ngModel)]="myHeader.location"><br>
+            <input type="text" class="txt" name="goalLife" placeholder="Objetivo profesional" [(ngModel)]="myHeader.goalLife"><br>
+            <input type="text" class="txt" name="photoUrl" placeholder="URL de la foto" [(ngModel)]="myHeader.photoUrl"><br>
+            <input type="text" class="txt" name="social" placeholder="Red Social (ej. @User)" [(ngModel)]="myHeader.socialNetwork"><br>
+
+            <button type="button" class="btn" (click)="actualizarHeader()">Guardar Cambios</button>
+        </form>
+    </div>
+    <div class="col">
+        <p>Vista previa rápida:</p>
+        <img [src]="myHeader.photoUrl" alt="Perfil" style="width: 100px; border-radius: 50%;"><br>
+        <strong>{{myHeader.name}}</strong><br>
+        <span>{{myHeader.goalLife}}</span>
+    </div>
+</div>

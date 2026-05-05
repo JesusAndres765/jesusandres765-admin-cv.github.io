@@ -1,1 +1,23 @@
-<p>admin-interests works!</p>
+<div class="container color-dark">
+    <div class="col">
+        <p>Mis Intereses y Pasatiempos</p>
+    </div>
+</div>
+
+<div class="container color-ligth">
+    <div class="col">
+        <form>
+            <input type="text" class="txt" name="name" placeholder="Actividad (ej. Gym)" [(ngModel)]="myInterest.name"><br>
+            <input type="text" class="txt" name="description" placeholder="Descripción (ej. Hacer Ejercicio)" [(ngModel)]="myInterest.description"><br>
+
+            <button type="button" class="btn" (click)="agregarInterest()">{{ btntxt }}</button>
+        </form>
+    </div>
+
+    <div class="col">
+        <div class="life-container" *ngFor="let item of interestsList">
+            <button type="button" class="btn" (click)="deleteInterest(item.id)">Eliminar</button>
+            <span><strong>{{item.name}}</strong>: {{item.description}}</span>
+        </div>
+    </div>
+</div>

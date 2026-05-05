@@ -1,1 +1,26 @@
-<p>admin-education works!</p>
+<div class="container color-dark">
+    <div class="col">
+        <p>Lista de Educación</p>
+    </div>
+</div>
+
+<div class="container color-ligth">
+    <div class="col">
+        <form>
+            <input type="text" class="txt" name="institution" placeholder="Institución" [(ngModel)]="myEducation.institution"><br>
+            <input type="text" class="txt" name="degree" placeholder="Título/Grado" [(ngModel)]="myEducation.degree"><br>
+            <input type="text" class="txt" name="startDate" placeholder="Fecha inicio" [(ngModel)]="myEducation.startDate"><br>
+            <input type="text" class="txt" name="endDate" placeholder="Fecha fin" [(ngModel)]="myEducation.endDate"><br>
+            <textarea class="txt" name="description" placeholder="Descripción" [(ngModel)]="myEducation.description"></textarea><br>
+
+            <button type="button" class="btn" (click)="agregarEducation()">{{ btntxt }}</button>
+        </form>
+    </div>
+
+    <div class="col">
+        <div class="life-container" *ngFor="let edu of educationList">
+            <button type="button" class="btn" (click)="deleteEducation(edu.id)">Eliminar</button>
+            <span><strong>{{edu.institution}}</strong> - {{edu.degree}}</span>
+        </div>
+    </div>
+</div>

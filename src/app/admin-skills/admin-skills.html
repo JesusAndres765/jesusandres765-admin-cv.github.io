@@ -1,1 +1,23 @@
-<p>admin-skills works!</p>
+<div class="container color-dark">
+    <div class="col">
+        <p>Gestión de Habilidades (Skills)</p>
+    </div>
+</div>
+
+<div class="container color-ligth">
+    <div class="col">
+        <form>
+            <input type="text" class="txt" name="name" placeholder="Habilidad (ej. C++)" [(ngModel)]="mySkill.name"><br>
+            <input type="text" class="txt" name="level" placeholder="Nivel (ej. Intermedio)" [(ngModel)]="mySkill.level"><br>
+
+            <button type="button" class="btn" (click)="agregarSkill()">{{ btntxt }}</button>
+        </form>
+    </div>
+
+    <div class="col">
+        <div class="life-container" *ngFor="let s of skillsList">
+            <button type="button" class="btn" (click)="deleteSkill(s.id)">Eliminar</button>
+            <span><strong>{{s.name}}</strong> - {{s.level}}</span>
+        </div>
+    </div>
+</div>

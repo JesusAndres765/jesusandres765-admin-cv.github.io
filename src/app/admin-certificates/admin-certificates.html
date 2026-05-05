@@ -1,1 +1,24 @@
-<p>admin-certificates works!</p>
+<div class="container color-dark">
+    <div class="col">
+        <p>Mis Certificados</p>
+    </div>
+</div>
+
+<div class="container color-ligth">
+    <div class="col">
+        <form>
+            <input type="text" class="txt" name="title" placeholder="Título del certificado" [(ngModel)]="myCertificate.title"><br>
+            <input type="text" class="txt" name="issuer" placeholder="Emisor (ej. UV)" [(ngModel)]="myCertificate.issuer"><br>
+            <input type="text" class="txt" name="date" placeholder="Fecha (ej. En Progreso)" [(ngModel)]="myCertificate.date"><br>
+
+            <button type="button" class="btn" (click)="agregarCertificate()">{{ btntxt }}</button>
+        </form>
+    </div>
+
+    <div class="col">
+        <div class="life-container" *ngFor="let cert of certificatesList">
+            <button type="button" class="btn" (click)="deleteCertificate(cert.id)">Eliminar</button>
+            <span><strong>{{cert.title}}</strong> ({{cert.issuer}})</span>
+        </div>
+    </div>
+</div>

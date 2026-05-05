@@ -1,1 +1,28 @@
-<p>admin-workexperience works!</p>
+<div class ="container color-dark">
+    <div class = "col">
+        <p>Gestión de Experiencia Laboral</p>
+    </div>
+</div>
+
+<div class ="container color-ligth">
+    <div class = "col">
+        <form>
+    <input type="text" class="txt" name="startDate" placeholder="Fecha de inicio (ej. 01/2023)" [(ngModel)]="myWorkExperience.startDate"> <br>
+    <input type="text" class="txt" name="endDate" placeholder="Fecha de fin (ej. Actualidad)" [(ngModel)]="myWorkExperience.endDate"><br>
+    <input type="text" class="txt" name="location" placeholder="Ciudad, País" [(ngModel)]="myWorkExperience.location"><br>
+    <input type="text" class="txt" name="position" placeholder="Puesto (ej. Programador)" [(ngModel)]="myWorkExperience.position"><br>
+    <input type="text" class="txt" name="company" placeholder="Empresa (ej. Dev Corp)" [(ngModel)]="myWorkExperience.company"><br>
+    <textarea class="txt" name="accomplishments" placeholder="Logros y responsabilidades principales..." [(ngModel)]="myWorkExperience.accomplishments"></textarea><br>
+
+    <button type="button" class="btn" (click)="AgregarJob()">{{ btntxt }}</button>
+</form>
+    </div>
+
+    <div class = "col">
+        <div class="life-container" *ngFor="let job of workExperience;">
+            <!-- Botón de eliminar unificado -->
+            <button type="button" class="btn" (click)="deleteJob(job.id)">Eliminar</button>
+            <span><strong>{{job.company}}</strong> - {{job.position}}</span>
+        </div>
+    </div>
+</div>

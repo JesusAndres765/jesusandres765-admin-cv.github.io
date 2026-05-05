@@ -1,1 +1,23 @@
-<p>admin-languages works!</p>
+<div class="container color-dark">
+    <div class="col">
+        <p>Gestión de Idiomas</p>
+    </div>
+</div>
+
+<div class="container color-ligth">
+    <div class="col">
+        <form>
+            <input type="text" class="txt" name="name" placeholder="Idioma (ej. Alemán)" [(ngModel)]="myLanguage.name"><br>
+            <input type="text" class="txt" name="level" placeholder="Nivel (ej. Bajo)" [(ngModel)]="myLanguage.level"><br>
+
+            <button type="button" class="btn" (click)="agregarLanguage()">{{ btntxt }}</button>
+        </form>
+    </div>
+
+    <div class="col">
+        <div class="life-container" *ngFor="let lang of languagesList">
+            <button type="button" class="btn" (click)="deleteLanguage(lang.id)">Eliminar</button>
+            <span>{{lang.name}} - {{lang.level}}</span>
+        </div>
+    </div>
+</div>
