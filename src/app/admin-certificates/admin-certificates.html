@@ -10,6 +10,7 @@
             <input type="text" class="txt" name="title" placeholder="Título del certificado" [(ngModel)]="myCertificate.title"><br>
             <input type="text" class="txt" name="issuer" placeholder="Emisor (ej. UV)" [(ngModel)]="myCertificate.issuer"><br>
             <input type="text" class="txt" name="date" placeholder="Fecha (ej. En Progreso)" [(ngModel)]="myCertificate.date"><br>
+            <input type="text" class="txt" name="url" placeholder="Link (opcional, https://...)" [(ngModel)]="myCertificate.url"><br>
 
             <button type="button" class="btn" (click)="agregarCertificate()">{{ btntxt }}</button>
         </form>
